@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jornadas de Trabajo en Colombia · Modalidades</title>
+  <meta name="description"
+    content="Presentación multimedia educativa sobre las jornadas de trabajo en Colombia: normativa, Ley 2101 de 2021, tipos de jornada y calculadora de valor hora.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== FONDO AMBIENTAL ANIMADO ===== -->
+  <div class="bg-blobs" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ===== BARRA DE PROGRESO DE LECTURA ===== -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ===== NAVEGACIÓN ===== -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand">
+      <span class="nav__dial" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="17" class="nav__dial-track" />
+          <path class="nav__dial-fill" d="M20 3 A17 17 0 1 1 6.2 29.6" />
+        </svg>
+      </span>
+      Jornadas de Trabajo
+    </a>
+    <nav class="nav__links" aria-label="Navegación principal">
+      <a href="#info">Qué es</a>
+      <a href="#timeline">Línea de tiempo</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#tipos">Modalidades</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#multimedia">Recursos</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ===== 1. HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__field" aria-hidden="true">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__orb hero__orb--3"></div>
+    </div>
+
+    <div class="hero__content">
+
+      <h1 class="hero__title">
+        Las <em>jornadas</em> de trabajo <br> en Colombia
+      </h1>
+      <p class="hero__subtitle">
+        De 48 a 42 horas semanales: un recorrido visual por la Ley 2101 de 2021, sus modalidades de turno
+        y lo que significa para cada trabajador colombiano en 2026.
+      </p>
+      <div class="hero__cta-row">
+        <a href="#info" class="btn btn--primary">
+          Explorar contenido
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#calculadora" class="btn btn--ghost">Calcular mi hora</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="42">0</span>
+          <span class="hero__stat-label">horas/semana <br>laboral máxima</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="6">0</span>
+          <span class="hero__stat-label">horas menos <br>ley se reducen</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="5">0</span>
+          <span class="hero__stat-label">poco a poco <br>en 5 fases (años) hasta llegar a las 42 horas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__dial-wrap">
+      <div class="hero__dial" id="heroDial">
+        <svg viewBox="0 0 320 320" class="dial-svg">
+          <circle cx="160" cy="160" r="132" class="dial-track" />
+          <circle cx="160" cy="160" r="132" class="dial-progress" id="heroDialProgress" />
+          <g class="dial-ticks" id="dialTicks"></g>
+        </svg>
+        <div class="hero__dial-center">
+          <span class="hero__dial-number">42</span>
+          <span class="hero__dial-unit">horas / semana</span>
+          <span class="hero__dial-tag">15 de julio de 2026</span>
+        </div>
+      </div>
+      <p class="hero__dial-caption">Trabajar máximo 42 horas semanales a partir del 15 de julio de 2026.</p>
+    </div>
+
+    <a href="#info" class="scroll-cue" aria-label="Desplázate para continuar">
+      <span></span>
+    </a>
+  </section>
+
+  <main>
+
+    <!-- ===== 2. SECCIÓN INFORMATIVA ===== -->
+    <section class="section section--info" id="info">
+      <div class="section__head reveal">
+        <p class="eyebrow">01 · Fundamentos</p>
+        <h2>¿Qué es una jornada laboral?</h2>
+        <p class="section__lede">
+          Antes de hablar de horarios, turnos o leyes, hay que entender de qué estamos hablando realmente
+          cuando decimos "jornada de trabajo".
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card info-card--lg reveal">
+          <h3>Definición</h3>
+          <p>
+            La <strong>jornada de trabajo</strong> es básicamente el tiempo en el que una persona está disponible para
+            trabajar y cumplir
+            con lo que le corresponde en su empleo. No es solo estar ahí por cumplir, sino que implica estar realmente
+            pendiente, obedecer indicaciones y estar dispuesto a hacer las tareas que le asignen.
+          </p>
+          <p>
+            En Colombia, todo esto está regulado por el <strong>Código Sustantivo del Trabajo (CST)</strong>,
+            y más exactamente por el<strong>artículo 161</strong>,que es el que dice cuántas horas máximo puede trabajar
+            una persona a la semana.
+          <div class="tag-row">
+            <span class="tag">Código Sustantivo del Trabajo (CST) · Art. 161</span>
+          </div>
+        </article>
+
+        <article class="info-card reveal">
+          <div class="info-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 6a18 18 0 1 0 .001 36.001A18 18 0 0 0 24 6Zm0 4v14l10 6" stroke="currentColor"
+                stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>La Ley 2101 de 2021</h3>
+          <p>
+            Esta ley redujo de forma <strong>gradual</strong> la jornada máxima legal de <strong>48 a 42 horas
+              semanales</strong>, sin afectar el salario ni las prestaciones sociales de los trabajadores.
+          </p>
+        </article>
+
+        <article class="info-card reveal">
+          <div class="info-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 24h24M12 24l8-8M12 24l8 8" stroke="currentColor" stroke-width="2.5" fill="none"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Artículo modificado</h3>
+          <p>
+            La Ley 2101 de 2021 modificó directamente el <strong>artículo 161 del CST</strong>, que antes de la
+            reforma fijaba la jornada máxima en 8 horas diarias y 48 horas semanales.
+          </p>
+        </article>
+
+        <article class="info-card reveal">
+          <div class="info-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="8" y="12" width="32" height="26" rx="3" stroke="currentColor" stroke-width="2.5" fill="none" />
+              <path d="M8 20h32M16 8v8M32 8v8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Sin afectar el salario</h3>
+          <p>
+            El principio central de la reforma: <strong>menos horas, mismo salario</strong>. Ningún empleador
+            puede reducir el pago mensual argumentando la disminución de la jornada.
+          </p>
+        </article>
+
+        <article class="info-card reveal">
+          <div class="info-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path
+                d="M24 4v6M24 38v6M4 24h6M38 24h6M9.5 9.5l4.2 4.2M34.3 34.3l4.2 4.2M9.5 38.5l4.2-4.2M34.3 13.7l4.2-4.2"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="2.5" fill="none" />
+            </svg>
+          </div>
+          <h3>Aplicación gradual</h3>
+          <p>
+            La ley permitió a cada empleador acogerse anticipadamente a la jornada final desde su expedición,
+            pero fijó fechas límite obligatorias que veremos en la línea de tiempo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 3. LÍNEA DE TIEMPO ===== -->
+    <section class="section section--timeline" id="timeline">
+      <div class="section__head reveal">
+        <p class="eyebrow">02 · Cinco años, seis horas</p>
+        <h2>La reducción, paso a paso</h2>
+        <p class="section__lede">
+          La Ley 2101 de 2021 no bajó la jornada de golpe. La repartió en cinco momentos, cada 15 de julio,
+          para que empresas y trabajadores se adaptaran sin sobresaltos.
+        </p>
+      </div>
+
+      <div class="timeline" id="timelineTrack">
+        <div class="timeline__line" aria-hidden="true">
+          <div class="timeline__line-fill" id="timelineFill"></div>
+        </div>
+
+        <article class="timeline__item reveal" data-hours="48">
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <span class="timeline__date">Antes del 15 jul 2023</span>
+            <span class="timeline__hours">48h<small>/semana</small></span>
+            <p>Jornada original del CST desde 1990: 8 horas diarias, 48 horas semanales, el estándar durante más de tres
+              décadas.</p>
+            <span class="timeline__badge">240 h/mes</span>
+          </div>
+        </article>
+
+        <article class="timeline__item reveal" data-hours="47">
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <span class="timeline__date">15 de julio de 2023</span>
+            <span class="timeline__hours">47h<small>/semana</small></span>
+            <p>Primera reducción: un punto de partida simbólico que marcó el inicio real de la transición legal.</p>
+            <span class="timeline__badge">235 h/mes</span>
+          </div>
+        </article>
+
+        <article class="timeline__item reveal" data-hours="46">
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <span class="timeline__date">15 de julio de 2024</span>
+            <span class="timeline__hours">46h<small>/semana</small></span>
+            <p>Segunda etapa. Las empresas comienzan a rediseñar turnos y horarios internos ante la reducción sostenida.
+            </p>
+            <span class="timeline__badge">230 h/mes</span>
+          </div>
+        </article>
+
+        <article class="timeline__item reveal" data-hours="44">
+          <div class="timeline__dot"></div>
+          <div class="timeline__card">
+            <span class="timeline__date">15 de julio de 2025</span>
+            <span class="timeline__hours">44h<small>/semana</small></span>
+            <p>Tercera etapa: salto de dos horas de una sola vez, acercando el país a la meta definitiva.</p>
+            <span class="timeline__badge">220 h/mes</span>
+          </div>
+        </article>
+
+        <article class="timeline__item timeline__item--final reveal" data-hours="42">
+          <div class="timeline__dot timeline__dot--final"></div>
+          <div class="timeline__card timeline__card--final">
+            <span class="timeline__date">15 de julio de 2026</span>
+            <span class="timeline__hours">42h<small>/semana</small></span>
+            <p>Fase definitiva: la jornada máxima legal de Colombia queda fijada en 42 horas semanales, de forma
+              permanente.</p>
+            <span class="timeline__badge timeline__badge--final">210 h/mes · vigente</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="timeline__foot reveal">
+        Todas las etapas fueron de aplicación <strong>obligatoria</strong> a partir de la fecha señalada, pero cualquier
+        empleador pudo adoptar la jornada de 42 horas de manera <strong>anticipada</strong> desde 2021.
+      </p>
+    </section>
+
+    <!-- ===== 4. CÁLCULOS DINÁMICOS ===== -->
+    <section class="section section--calc" id="calculadora">
+      <div class="section__head reveal">
+        <p class="eyebrow">03 · De las horas al bolsillo</p>
+        <h2>¿Cuánto vale tu hora de trabajo?</h2>
+        <p class="section__lede">
+          Cuando cambia la jornada semanal, cambia el número de horas que se trabajan al mes y con eso,
+          el valor de cada hora ordinaria. Así se calcula, paso a paso.
+        </p>
+      </div>
+
+      <div class="calc-explain">
+        <div class="formula-card reveal">
+          <span class="formula-card__step">1</span>
+          <h3>Horas diarias</h3>
+          <p class="formula">jornada semanal ÷ 6</p>
+          <p class="formula-card__note">El CST reparte la semana laboral en 6 días para este cálculo, así la empresa
+            opere de lunes a viernes.</p>
+        </div>
+        <div class="formula-card reveal">
+          <span class="formula-card__step">2</span>
+          <h3>Horas al mes</h3>
+          <p class="formula">horas diarias × 30</p>
+          <p class="formula-card__note">Para efectos laborales, el mes siempre se cuenta como 30 días, sin importar el
+            mes calendario real.</p>
+        </div>
+        <div class="formula-card reveal">
+          <span class="formula-card__step">3</span>
+          <h3>Valor hora</h3>
+          <p class="formula">salario mensual ÷ horas al mes</p>
+          <p class="formula-card__note">A menos horas mensuales con el mismo salario, mayor es el valor de cada hora
+            ordinaria.</p>
+        </div>
+      </div>
+
+      <div class="divisor-table reveal">
+        <h3>Divisor legal por etapa</h3>
+        <div class="divisor-grid">
+          <div class="divisor-cell"><span>48h</span><small>240 h/mes</small></div>
+          <div class="divisor-cell"><span>47h</span><small>235 h/mes</small></div>
+          <div class="divisor-cell"><span>46h</span><small>230 h/mes</small></div>
+          <div class="divisor-cell"><span>44h</span><small>220 h/mes</small></div>
+          <div class="divisor-cell divisor-cell--active"><span>42h</span><small>210 h/mes</small></div>
+        </div>
+      </div>
+
+      <div class="simulator reveal" id="simulator">
+        <div class="simulator__panel">
+          <h3>Simulador: Valor de tu hora en 2026</h3>
+          <p class="simulator__hint">Ingresa un salario mensual y compara el valor de la hora ordinaria en el primer
+            semestre (44h) frente al segundo semestre (42h) de 2026.</p>
+
+          <label class="simulator__label" for="salaryInput">Salario mensual (COP)</label>
+          <div class="simulator__input-row">
+            <span>$</span>
+            <input type="text" inputmode="numeric" id="salaryInput" placeholder="1.750.905"
+              aria-describedby="salaryHint">
+          </div>
+          <div class="simulator__quick">
+            <button type="button" class="chip" data-salary="1750905">1 SMLMV 2026</button>
+            <button type="button" class="chip" data-salary="3501810">2 SMLMV 2026</button>
+            <button type="button" class="chip" data-salary="5252715">3 SMLMV 2026</button>
+          </div>
+          <p class="simulator__foot" id="salaryHint">SMLMV 2026: $1.750.905 · Auxilio de transporte: $249.095 (Decretos
+            1469 y 1470 de 2025).</p>
+        </div>
+
+        <div class="simulator__results">
+          <div class="result-card">
+            <span class="result-card__eyebrow">1er semestre 2026 · hasta el 14 de julio</span>
+            <span class="result-card__hours">44 horas / semana</span>
+            <span class="result-card__value" id="valueSem1">$ 0</span>
+            <span class="result-card__unit">valor hora ordinaria</span>
+            <span class="result-card__divisor">÷ 220 horas al mes</span>
+          </div>
+          <div class="result-card result-card--highlight">
+            <span class="result-card__eyebrow">2º semestre 2026 · desde el 15 de julio</span>
+            <span class="result-card__hours">42 horas / semana</span>
+            <span class="result-card__value" id="valueSem2">$ 0</span>
+            <span class="result-card__unit">valor hora ordinaria</span>
+            <span class="result-card__divisor">÷ 210 horas al mes</span>
+          </div>
+          <div class="result-card result-card--diff">
+            <span class="result-card__eyebrow">Diferencia por hora</span>
+            <span class="result-card__value" id="valueDiff">$ 0</span>
+            <span class="result-card__unit">más por hora en el 2º semestre</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. TIPOS DE JORNADAS ===== -->
+    <section class="section section--tipos" id="tipos">
+      <div class="section__head reveal">
+        <p class="eyebrow">04 · Modalidades</p>
+        <h2>No todas las jornadas son iguales</h2>
+        <p class="section__lede">
+          El CST reconoce distintas formas de organizar el tiempo de trabajo según la naturaleza de la labor.
+          Toca cada tarjeta para conocer sus reglas.
+        </p>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+
+        <article class="flip-card reveal" tabindex="0">
+          <div class="flip-card__inner">
+            <div class="flip-card__front">
+              <span class="flip-card__num">01</span>
+              <h3>Turnos sucesivos</h3>
+              <p>Cuando la operación no puede interrumpirse y varios trabajadores se turnan para cubrirla.</p>
+              <span class="flip-card__cue">Girar tarjeta →</span>
+            </div>
+            <div class="flip-card__back">
+              <span class="tag tag--light">CST · Art. 161 lit. c</span>
+              <p>Máximo <strong>6 horas diarias</strong> y <strong>36 horas semanales</strong>. No genera horas
+                extra ni recargos nocturnos, dominicales o festivos. El trabajador tiene derecho a un descanso
+                remunerado semanal, que puede o no coincidir con el domingo. No se puede asignar al mismo
+                trabajador dos turnos en un mismo día.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card reveal" tabindex="0">
+          <div class="flip-card__inner">
+            <div class="flip-card__front">
+              <span class="flip-card__num">02</span>
+              <h3>Turnos no sucesivos</h3>
+              <p>Labores que no exigen actividad continua, pero se organizan por turnos de trabajadores.</p>
+              <span class="flip-card__cue">Girar tarjeta →</span>
+            </div>
+            <div class="flip-card__back">
+              <span class="tag tag--light">CST · Art. 165</span>
+              <p>La jornada diaria o semanal puede <strong>ampliarse</strong> más allá del límite ordinario,
+                siempre que el <strong>promedio</strong> de horas trabajadas en un período máximo de
+                <strong>tres semanas</strong> no supere la jornada máxima legal vigente. Si se respeta ese
+                promedio, la ampliación no se paga como hora extra.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card reveal" tabindex="0">
+          <div class="flip-card__inner">
+            <div class="flip-card__front">
+              <span class="flip-card__num">03</span>
+              <h3>Sin solución de continuidad</h3>
+              <p>Actividades que, por su naturaleza técnica, deben funcionar los 7 días de la semana.</p>
+              <span class="flip-card__cue">Girar tarjeta →</span>
+            </div>
+            <div class="flip-card__back">
+              <span class="tag tag--light">CST · Art. 166</span>
+              <p>Permite ampliar el límite máximo de horas mediante turnos sucesivos de trabajadores, siempre
+                que la jornada no supere las <strong>56 horas semanales</strong>. Requiere que la empresa
+                demuestre esta necesidad ante el Ministerio del Trabajo.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card reveal" tabindex="0">
+          <div class="flip-card__inner">
+            <div class="flip-card__front">
+              <span class="flip-card__num">04</span>
+              <h3>Jornada flexible</h3>
+              <p>La opción más usada por empresas pequeñas y medianas para distribuir la semana laboral.</p>
+              <span class="flip-card__cue">Girar tarjeta →</span>
+            </div>
+            <div class="flip-card__back">
+              <span class="tag tag--light">CST · Art. 161, lit. d (Ley 2101/2021)</span>
+              <p>Empleador y trabajador pueden acordar distribuir las horas semanales en <strong>4, 5 o 6 días</strong>,
+                con jornadas diarias de mínimo <strong>4 horas</strong> y máximo <strong>9 horas</strong>, sin que
+                esto genere recargo por trabajo suplementario, siempre que no se exceda el total semanal permitido.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card reveal" tabindex="0">
+          <div class="flip-card__inner">
+            <div class="flip-card__front">
+              <span class="flip-card__num">05</span>
+              <h3>Jornada de adolescentes</h3>
+              <p>Protección reforzada para trabajadores entre los 15 y los 17 años.</p>
+              <span class="flip-card__cue">Girar tarjeta →</span>
+            </div>
+            <div class="flip-card__back">
+              <span class="tag tag--light">CST Art. 161 · Ley 1098/2006, Art. 113-114</span>
+              <p><strong>15 a 17 años:</strong> máximo 6 horas diarias / 30 horas semanales, jornada diurna.<br>
+                <strong>17 años cumplidos:</strong> máximo 8 horas diarias / 40 horas semanales, jornada diurna.<br>
+                Se requiere autorización del inspector de trabajo o autoridad competente.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card reveal" tabindex="0">
+          <div class="flip-card__inner">
+            <div class="flip-card__front">
+              <span class="flip-card__num">06</span>
+              <h3>Jornada de aprendices</h3>
+              <p>El tiempo de quienes cursan la etapa práctica de un contrato de aprendizaje SENA.</p>
+              <span class="flip-card__cue">Girar tarjeta →</span>
+            </div>
+            <div class="flip-card__back">
+              <span class="tag tag--light">Ley 789 de 2002, Art. 30</span>
+              <p>En la <strong>etapa práctica</strong>, el aprendiz se sujeta a la jornada de la empresa, pero
+                esta <strong>no puede exceder 8 horas diarias</strong> y debe respetar la jornada máxima legal
+                vigente. El contrato de aprendizaje no es, en estricto sentido, un contrato de trabajo.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip-card flip-card--wide reveal" tabindex="0">
+          <div class="flip-card__inner">
+            <div class="flip-card__front">
+              <span class="flip-card__num">07</span>
+              <h3>Otras jornadas especiales</h3>
+              <p>Trabajo nocturno, dominical y festivo, y cargos de dirección o confianza.</p>
+              <span class="flip-card__cue">Girar tarjeta →</span>
+            </div>
+            <div class="flip-card__back">
+              <span class="tag tag--light">CST · Art. 160, 162 y 179</span>
+              <p><strong>Nocturna</strong> (Art. 160): entre las 9:00 p.m. y las 6:00 a.m., con recargo del 35%
+                sobre la hora ordinaria. <strong>Dirección, confianza o manejo</strong> (Art. 162): no están
+                sujetos al límite máximo de la jornada. <strong>Dominical y festivo</strong> (Art. 179): genera
+                recargo del 75% sobre el salario ordinario si no hay descanso compensatorio.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 6. QUIZ ===== -->
+    <section class="section section--quiz" id="quiz">
+      <div class="section__head reveal">
+        <p class="eyebrow">05 · Pon a prueba lo aprendido</p>
+        <h2>Quiz: Jornadas de Trabajo</h2>
+        <p class="section__lede">13 preguntas, retroalimentación inmediata y un puntaje final. ¿Cuánto quedó claro?</p>
+      </div>
+
+      <div class="quiz reveal" id="quiz-app">
+
+        <div class="quiz__intro" id="quizIntro">
+          <div class="quiz__intro-dial" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" class="dial-track" />
+              <circle cx="60" cy="60" r="50" class="dial-progress"
+                style="stroke-dasharray:314; stroke-dashoffset:314" />
+            </svg>
+          </div>
+          <h3>¿Listo para el reto?</h3>
+          <p>Responde con calma puedes repetir el quiz todas las veces que quieras.</p>
+          <button class="btn btn--primary" id="quizStart">Comenzar quiz</button>
+        </div>
+
+        <div class="quiz__player" id="quizPlayer" hidden>
+          <div class="quiz__progress">
+            <div class="quiz__progress-track">
+              <div class="quiz__progress-fill" id="quizProgressFill"></div>
+            </div>
+            <span id="quizProgressLabel">Pregunta 1 de 13</span>
+            <span class="quiz__score" id="quizScoreLive">Puntos: 0</span>
+          </div>
+
+          <div class="quiz__question" id="quizQuestion">
+            <h3 id="qText">—</h3>
+            <div class="quiz__options" id="qOptions"></div>
+            <p class="quiz__feedback" id="qFeedback" aria-live="polite"></p>
+            <button class="btn btn--primary quiz__next" id="quizNext" hidden>Siguiente pregunta</button>
+          </div>
+        </div>
+
+        <div class="quiz__result" id="quizResult" hidden>
+          <div class="quiz__result-dial" id="resultDial">
+            <svg viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="68" class="dial-track" />
+              <circle cx="80" cy="80" r="68" class="dial-progress" id="resultDialProgress" />
+            </svg>
+            <div class="quiz__result-score" id="resultScoreText">0/13</div>
+          </div>
+          <h3 id="resultTitle">¡Buen trabajo!</h3>
+          <p id="resultMsg">Mensaje de retroalimentación.</p>
+          <button class="btn btn--ghost" id="quizRetry">Repetir quiz</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== 7. MULTIMEDIA ===== -->
+    <section class="section section--media" id="multimedia">
+      <div class="section__head reveal">
+        <p class="eyebrow">06 · Para reforzar</p>
+
+      </div>
+
+      <div class="video-block reveal">
+        <h3 class="video-block__title">Explicación rápida de la jornada laboral</h3>
+        <p class="video-block__note">Video informativo sobre la reducción de la jornada laboral a 42 horas semanales en
+          Colombia.</p>
+        <div class="video-embed" id="videoEmbed" data-video-id="6pfs1E6I8hs" role="button" tabindex="0"
+          aria-label="Reproducir video: Explicación rápida de la jornada laboral">
+          <img class="video-embed__thumb" src="https://img.youtube.com/vi/6pfs1E6I8hs/maxresdefault.jpg"
+            alt="Miniatura del video explicativo sobre la jornada laboral en Colombia" loading="lazy">
+          <button class="video-embed__play" type="button" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M26 20l20 12-20 12V20z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <article class="media-card reveal">
+          <div class="media-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 4 4 14v6c0 12 8.4 22.6 20 26 11.6-3.4 20-14 20-26v-6L24 4Z" stroke="currentColor"
+                stroke-width="2.5" fill="none" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h3>Dato para recordar</h3>
+          <p>La jornada máxima legal es un <strong>techo</strong>, no una obligación: un empleador puede
+            pactar jornadas menores, pero nunca superiores al límite vigente sin que se generen recargos u
+            horas extra.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="nav__dial" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="17" class="nav__dial-track" />
+            <path class="nav__dial-fill" d="M20 3 A17 17 0 1 1 6.2 29.6" />
+          </svg>
+        </span>
+        <div>
+          <p class="footer__title">Jornadas de Trabajo en Colombia</p>
+          <p class="footer__subtitle">Presentación multimedia educativa</p>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>Intengrantes</h4>
+          <p>Estrella Cardona.</p>
+          <p>Mariana Cruz.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Fuentes principales</h4>
+          <p>Código Sustantivo del Trabajo · Ley 2101 de 2021 · Ley 1098 de 2006 · Ley 789 de 2002 ·
+            Decretos 1469 y 1470 de 2025 (SMLMV).</p>
+        </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
