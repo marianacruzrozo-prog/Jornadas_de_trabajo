@@ -200,6 +200,12 @@ li {
   border-radius: 4px;
 }
 
+/* El atributo hidden debe ganar siempre, sin importar el display
+   que definan otras clases (botones, flex, etc.) */
+[hidden] {
+  display: none !important;
+}
+
 .bg-noise {
   position: fixed;
   inset: 0;
@@ -1369,18 +1375,19 @@ li {
 .quiz__progress {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem 1rem;
   margin-bottom: 2rem;
   flex-wrap: wrap;
 }
 
 .quiz__progress-track {
-  flex: 1;
+  flex: 1 1 100%;
+  order: -1;
   height: 8px;
   background: var(--paper-2);
   border-radius: 999px;
   overflow: hidden;
-  min-width: 120px;
+  min-width: 90px;
 }
 
 .quiz__progress-fill {
@@ -1404,6 +1411,15 @@ li {
   font-weight: 700;
   color: var(--orange);
   white-space: nowrap;
+  margin-left: auto;
+}
+
+@media (min-width: 520px) {
+  .quiz__progress-track {
+    flex: 1 1 auto;
+    order: 0;
+    min-width: 120px;
+  }
 }
 
 .quiz__question h3 {
